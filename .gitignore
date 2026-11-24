@@ -169,3 +169,17 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+# Dataset: conservarlo localmente o distribuirlo por separado
+/PokemonData/
+
+# Archivos generados durante el entrenamiento
+/checkpoints/
+/logs/
+*.keras
+
+# Configuración local de VS Code
+.vscode/
+
+# Archivos habituales de Windows
+Thumbs.db
+Desktop.ini
