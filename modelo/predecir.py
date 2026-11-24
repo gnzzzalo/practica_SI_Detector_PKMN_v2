@@ -1,31 +1,24 @@
 import cv2
 import numpy as np
 from keras.models import load_model
-from dataset.preparar_dataset import procesar_forma, procesar_color
+from modelo.generar_caracteristicas import procesar_imagen_para_modelo
 
 def predecir(imagen_path):
     print("Cargando modelo...")
     model = load_model("modelo_pokemon.h5")
 
-    # Cargar imagen
     print(f"Procesando imagen: {imagen_path}")
     img = cv2.imread(imagen_path)
-    img_resized = cv2.resize(img, (128, 128)) / 255.0
 
-    # Mostrar la imagen
+    if img is None:
+        print(f"No se pudo cargar la imagen: {imagen_path}")
+        return
+
     cv2.imshow("Imagen a analizar", img)
+    cv2.waitKey(1)
 
-    # Extraer contornos
-    img_gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    contornos = cv2.Canny(img_gray, 100, 200)
-    contorno_hist = np.histogram(contornos.ravel(), bins=7, range=(0, 256))[0]
-    contorno_hist = contorno_hist / np.sum(contorno_hist)
+    img_resized, contorno_hist, color_hist = procesar_imagen_para_modelo(imagen_path)
 
-    # Extraer colores
-    color_hist = cv2.calcHist([img], [0, 1, 2], None, [8, 8, 8], [0, 256, 0, 256, 0, 256]).flatten()
-    color_hist = color_hist / np.sum(color_hist)
-
-    # Ajustar dimensiones para el modelo
     img_resized = np.expand_dims(img_resized, axis=0)  # Convertir a forma (1, 128, 128, 3)
     contorno_hist = np.expand_dims(contorno_hist, axis=0)  # Convertir a forma (1, 7)
     color_hist = np.expand_dims(color_hist, axis=0)  # Convertir a forma (1, 512)
