@@ -19,7 +19,7 @@ Inicia el menú desde esa misma carpeta:
 
 ## Predecir una carpeta de imágenes
 
-1. Coloca `modelo_pokemon_nuevo.keras` y `clases_pokemon_nuevo.json` junto a `main.py`. Ambos se generan al completar el entrenamiento con la opción **3**.
+1. Coloca `modelo_pokemon.keras` y `clases_pokemon_nuevo.json` junto a `main.py`. Ambos se generan al completar el entrenamiento con la opción **3**.
 2. Elige la opción **5** e introduce la ruta de una carpeta que contenga directamente las imágenes. Por ejemplo, `.\imagenes_demo`. Se admiten archivos JPG, JPEG y PNG.
 3. El programa recorre los archivos en orden alfabético. OpenCV muestra cada imagen durante **3 segundos** y la terminal indica la especie y la variante predichas.
 
