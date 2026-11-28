@@ -1,71 +1,80 @@
+import json
+import time
+from pathlib import Path
+
 import cv2
 import numpy as np
 from keras.models import load_model
+
 from modelo.generar_caracteristicas import procesar_imagen_para_modelo
 
-def predecir(imagen_path):
+
+RUTA_PROYECTO = Path(__file__).resolve().parent.parent
+RUTA_MODELO = RUTA_PROYECTO / "modelo_pokemon_nuevo.keras"
+RUTA_CLASES = RUTA_PROYECTO / "clases_pokemon_nuevo.json"
+
+EXTENSIONES = {".jpg", ".jpeg", ".png"}
+TIPOS = ["Normal", "Shiny"]
+PAUSA_SEGUNDOS = 3
+
+
+def predecir(ruta_carpeta):
+    
+    ruta = ruta_carpeta.strip().strip('"')
+    if not ruta or not Path(ruta).is_dir():
+        print(f"Carpeta no válida: {ruta}")
+        return
+
+    imagenes = sorted(
+        (
+            archivo for archivo in Path(ruta).iterdir()
+            if archivo.is_file() and archivo.suffix.lower() in EXTENSIONES
+        ),
+        key=lambda archivo: archivo.name.casefold(),
+    )
+
+    if not imagenes:
+        print("La carpeta no contiene imágenes JPG, JPEG o PNG.")
+        return
+
     print("Cargando modelo...")
-    model = load_model("modelo_pokemon_nuevo.keras", compile=False)
+    modelo = load_model(RUTA_MODELO, compile=False)
 
-    print(f"Procesando imagen: {imagen_path}")
-    img = cv2.imread(imagen_path)
+    with RUTA_CLASES.open(encoding="utf-8") as archivo:
+        clases_pokemon = json.load(archivo)
 
-    if img is None:
-        print(f"No se pudo cargar la imagen: {imagen_path}")
-        return
+    print(f"Imágenes encontradas: {len(imagenes)}")
 
-    cv2.imshow("Imagen a analizar", img)
-    cv2.waitKey(1)
+    try:
+        for numero, ruta_imagen in enumerate(imagenes, start=1):
+            original = cv2.imread(str(ruta_imagen))
+            if original is None:
+                print(f"No se pudo leer {ruta_imagen.name}. Se omite.")
+                continue
 
-    img_resized, contorno_hist, color_hist = procesar_imagen_para_modelo(imagen_path)
+            imagen, contorno, color = procesar_imagen_para_modelo(ruta_imagen)
 
-    img_resized = np.expand_dims(img_resized, axis=0)
-    contorno_hist = np.expand_dims(contorno_hist, axis=0)
-    color_hist = np.expand_dims(color_hist, axis=0)
+            entradas = {
+                "imagen_input": np.expand_dims(imagen, axis=0),
+                "contorno_input": np.expand_dims(contorno, axis=0),
+                "color_input": np.expand_dims(color, axis=0),
+            }
 
-    print("Realizando predicción...")
-    predicciones = model.predict([img_resized, contorno_hist, color_hist])
+            salidas = modelo.predict(entradas, verbose=0)
+            if not isinstance(salidas, dict):
+                salidas = dict(zip(modelo.output_names, salidas))
 
-    pokemon_pred = np.argmax(predicciones[0])
-    tipo_pred = np.argmax(predicciones[1])
+            indice_pokemon = np.argmax(salidas["pokemon_output"][0])
+            indice_tipo = np.argmax(salidas["tipo_output"][0])
 
+            print(f"[{numero}/{len(imagenes)}] {ruta_imagen.name} → "f"{clases_pokemon[indice_pokemon]} ({TIPOS[indice_tipo]})"
+            )
 
-    unique_pokemon = sorted(set(["Bulbasaur", "Ivysaur", "Venusaur", "Charmander", "Charmeleon", "Charizard",
-    "Squirtle", "Wartortle", "Blastoise", "Caterpie", "Metapod", "Butterfree",
-    "Weedle", "Kakuna", "Beedrill", "Pidgey", "Pidgeotto", "Pidgeot",
-    "Rattata", "Raticate", "Spearow", "Fearow", "Ekans", "Arbok",
-    "Pikachu", "Raichu", "Sandshrew", "Sandslash", "Nidoran_hembra", "Nidorina",
-    "Nidoqueen", "Nidoran_macho", "Nidorino", "Nidoking", "Clefairy", "Clefable",
-    "Vulpix", "Ninetales", "Jigglypuff", "Wigglytuff", "Zubat", "Golbat",
-    "Oddish", "Gloom", "Vileplume", "Paras", "Parasect", "Venonat",
-    "Venomoth", "Diglett", "Dugtrio", "Meowth", "Persian", "Psyduck",
-    "Golduck", "Mankey", "Primeape", "Growlithe", "Arcanine", "Poliwag",
-    "Poliwhirl", "Poliwrath", "Abra", "Kadabra", "Alakazam", "Machop",
-    "Machoke", "Machamp", "Bellsprout", "Weepinbell", "Victreebel", "Tentacool",
-    "Tentacruel", "Geodude", "Graveler", "Golem", "Ponyta", "Rapidash",
-    "Slowpoke", "Slowbro", "Magnemite", "Magneton", "Farfetchd", "Doduo",
-    "Dodrio", "Seel", "Dewgong", "Grimer", "Muk", "Shellder",
-    "Cloyster", "Gastly", "Haunter", "Gengar", "Onix", "Drowzee",
-    "Hypno", "Krabby", "Kingler", "Voltorb", "Electrode", "Exeggcute",
-    "Exeggutor", "Cubone", "Marowak", "Hitmonlee", "Hitmonchan", "Lickitung",
-    "Koffing", "Weezing", "Rhyhorn", "Rhydon", "Chansey", "Tangela",
-    "Kangaskhan", "Horsea", "Seadra", "Goldeen", "Seaking", "Staryu",
-    "Starmie", "MrMime", "Scyther", "Jynx", "Electabuzz", "Magmar",
-    "Pinsir", "Tauros", "Magikarp", "Gyarados", "Lapras", "Ditto",
-    "Eevee", "Vaporeon", "Jolteon", "Flareon", "Porygon", "Omanyte",
-    "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Snorlax", "Articuno",
-    "Zapdos", "Moltres", "Dratini", "Dragonair", "Dragonite", "Mewtwo",
-    "Mew"]))  # Añadir más Pokémon según el dataset
-    unique_tipo = ["Normal", "Shiny"]
+            cv2.imshow("Imagen a analizar", original)
 
-    if pokemon_pred >= len(unique_pokemon):
-        print("Error: Índice de predicción de Pokémon fuera de rango.")
-        return
-    if tipo_pred >= len(unique_tipo):
-        print("Error: Índice de predicción de tipo fuera de rango.")
-        return
-
-    pokemon_nombre = unique_pokemon[pokemon_pred]
-    tipo_nombre = unique_tipo[tipo_pred]
-
-    print(f"Predicción: Pokémon - {pokemon_nombre}, Tipo - {tipo_nombre}")    
+            # Mantiene la ventana activa durante los 3 segundos de pausa.
+            fin_pausa = time.monotonic() + PAUSA_SEGUNDOS
+            while time.monotonic() < fin_pausa:
+                cv2.waitKey(50)
+    finally:
+        cv2.destroyAllWindows()

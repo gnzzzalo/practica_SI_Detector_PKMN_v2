@@ -1,9 +1,9 @@
 from dataset.dividir_dataset import distribuir_imagenes
 from dataset.Mover_a_entrenamiento import mover_a_entrenamiento
+
 from modelo.entrenar_modelo import entrenar_modelo
 from modelo.evaluar_modelo import evaluar_modelo
 from modelo.predecir import predecir
-import time
 
 def main():
     
@@ -13,7 +13,7 @@ def main():
     print("2. Restaurar dataset (mover a Entrenamiento y eliminar aumentadas)")
     print("3. Entrenar el modelo")
     print("4. Evaluar el modelo")
-    print("5. Predecir una imagen")
+    print("5. Predecir las imágenes de una carpeta")
 
     opcion = input("Ingrese el número de la acción: ")
 
@@ -30,8 +30,8 @@ def main():
         print("Evaluando modelo...")
         evaluar_modelo()
     elif opcion == "5":
-        ruta_imagen = input("Ingrese la ruta de la imagen para predecir: ")
-        predecir(ruta_imagen)
+        ruta_carpeta = input("Introduce la ruta de la carpeta con imágenes para predecir: ")
+        predecir(ruta_carpeta)
     else:
         print("Opción no válida.")
 

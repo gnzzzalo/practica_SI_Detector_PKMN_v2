@@ -10,7 +10,6 @@ from keras.utils import Sequence
 from modelo.construir_modelo import construir_modelo
 from modelo.generar_caracteristicas import procesar_imagen_para_modelo
 
-
 RUTA_DATASET = Path("PokemonData")
 RUTA_ENTRENAMIENTO = RUTA_DATASET / "Entrenamiento"
 RUTA_VALIDACION = RUTA_DATASET / "Validacion"
