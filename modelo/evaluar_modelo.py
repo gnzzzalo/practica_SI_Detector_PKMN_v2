@@ -1,3 +1,4 @@
+import json
 import numpy as np
 
 from keras.models import load_model
@@ -9,11 +10,13 @@ def evaluar_modelo():
     print("Cargando modelo...")
     model = load_model("modelo_pokemon_nuevo.keras")
     
-    test_path = "./PokemonData/Validacion"
+    test_path = "./PokemonData/Pruebas"
 
-    print("Generando características de validación...")
+    print("Generando características de pruebas...")
     caracteristicas = generar_caracteristicas(test_path)
-    unique_pokemon = sorted(caracteristicas["pokemon"].unique())
+
+    with open("clases_pokemon_nuevo.json", encoding="utf-8") as archivo:
+        unique_pokemon = json.load(archivo)
     pokemon_to_index = {name: idx for idx, name in enumerate(unique_pokemon)}
     caracteristicas["pokemon_idx"] = caracteristicas["pokemon"].map(pokemon_to_index)
 
