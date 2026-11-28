@@ -8,7 +8,7 @@ from keras.utils import to_categorical
 def evaluar_modelo():
     
     print("Cargando modelo...")
-    model = load_model("modelo_pokemon_nuevo.keras")
+    model = load_model("modelo_pokemon.keras")
     
     test_path = "./PokemonData/Pruebas"
 

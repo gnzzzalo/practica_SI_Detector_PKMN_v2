@@ -10,7 +10,7 @@ from modelo.generar_caracteristicas import procesar_imagen_para_modelo
 
 
 RUTA_PROYECTO = Path(__file__).resolve().parent.parent
-RUTA_MODELO = RUTA_PROYECTO / "modelo_pokemon_nuevo.keras"
+RUTA_MODELO = RUTA_PROYECTO / "modelo_pokemon.keras"
 RUTA_CLASES = RUTA_PROYECTO / "clases_pokemon_nuevo.json"
 
 EXTENSIONES = {".jpg", ".jpeg", ".png"}

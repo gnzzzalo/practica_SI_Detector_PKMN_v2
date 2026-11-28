@@ -14,7 +14,7 @@ RUTA_DATASET = Path("PokemonData")
 RUTA_ENTRENAMIENTO = RUTA_DATASET / "Entrenamiento"
 RUTA_VALIDACION = RUTA_DATASET / "Validacion"
 
-RUTA_MODELO = Path("modelo_pokemon_nuevo.keras")
+RUTA_MODELO = Path("modelo_pokemon.keras")
 RUTA_CLASES = Path("clases_pokemon_nuevo.json")
 
 TAMANO_LOTE = 16
