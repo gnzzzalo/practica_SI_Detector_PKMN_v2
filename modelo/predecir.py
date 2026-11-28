@@ -5,7 +5,7 @@ from modelo.generar_caracteristicas import procesar_imagen_para_modelo
 
 def predecir(imagen_path):
     print("Cargando modelo...")
-    model = load_model("modelo_pokemon.h5")
+    model = load_model("modelo_pokemon_nuevo.keras", compile=False)
 
     print(f"Procesando imagen: {imagen_path}")
     img = cv2.imread(imagen_path)
@@ -19,19 +19,17 @@ def predecir(imagen_path):
 
     img_resized, contorno_hist, color_hist = procesar_imagen_para_modelo(imagen_path)
 
-    img_resized = np.expand_dims(img_resized, axis=0)  # Convertir a forma (1, 128, 128, 3)
-    contorno_hist = np.expand_dims(contorno_hist, axis=0)  # Convertir a forma (1, 7)
-    color_hist = np.expand_dims(color_hist, axis=0)  # Convertir a forma (1, 512)
+    img_resized = np.expand_dims(img_resized, axis=0)
+    contorno_hist = np.expand_dims(contorno_hist, axis=0)
+    color_hist = np.expand_dims(color_hist, axis=0)
 
-    # Realizar predicción
     print("Realizando predicción...")
     predicciones = model.predict([img_resized, contorno_hist, color_hist])
 
-    # Interpretar resultados
     pokemon_pred = np.argmax(predicciones[0])
     tipo_pred = np.argmax(predicciones[1])
 
-    # Convertir índices a etiquetas
+
     unique_pokemon = sorted(set(["Bulbasaur", "Ivysaur", "Venusaur", "Charmander", "Charmeleon", "Charizard",
     "Squirtle", "Wartortle", "Blastoise", "Caterpie", "Metapod", "Butterfree",
     "Weedle", "Kakuna", "Beedrill", "Pidgey", "Pidgeotto", "Pidgeot",
@@ -60,7 +58,6 @@ def predecir(imagen_path):
     "Mew"]))  # Añadir más Pokémon según el dataset
     unique_tipo = ["Normal", "Shiny"]
 
-    # Validación de índices
     if pokemon_pred >= len(unique_pokemon):
         print("Error: Índice de predicción de Pokémon fuera de rango.")
         return
@@ -71,9 +68,4 @@ def predecir(imagen_path):
     pokemon_nombre = unique_pokemon[pokemon_pred]
     tipo_nombre = unique_tipo[tipo_pred]
 
-    print(f"Predicción: Pokémon - {pokemon_nombre}, Tipo - {tipo_nombre}")
-
-    # Convertir índices a etiquetas
-    
-
-    
+    print(f"Predicción: Pokémon - {pokemon_nombre}, Tipo - {tipo_nombre}")    

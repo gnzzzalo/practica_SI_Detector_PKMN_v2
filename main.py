@@ -1,4 +1,4 @@
-from dataset.preparar_dataset import procesar_imagenes, aumentar_datos
+from dataset.preparar_dataset import procesar_imagenes
 from dataset.dividir_dataset import distribuir_imagenes
 from dataset.Mover_a_entrenamiento import mover_a_entrenamiento
 from modelo.entrenar_modelo import entrenar_modelo
