@@ -1,5 +1,5 @@
 from dataset.dividir_dataset import distribuir_imagenes
-from dataset.Mover_a_entrenamiento import mover_a_entrenamiento
+from dataset.mover_a_entrenamiento import mover_a_entrenamiento
 
 from modelo.entrenar_modelo import entrenar_modelo
 from modelo.evaluar_modelo import evaluar_modelo
