@@ -10,31 +10,27 @@ def main():
     
 
     print("Selecciona una acción:")
-    print("1. Transformar y aumentar imágenes")
-    print("2. Dividir dataset en Entrenamiento, Validación y Pruebas")
-    print("3. Restaurar dataset (mover a Entrenamiento y eliminar aumentadas)")
-    print("4. Entrenar el modelo")
-    print("5. Evaluar el modelo")
-    print("6. Predecir una imagen")
+    print("1. Dividir dataset en Entrenamiento, Validación y Pruebas")
+    print("2. Restaurar dataset (mover a Entrenamiento y eliminar aumentadas)")
+    print("3. Entrenar el modelo")
+    print("4. Evaluar el modelo")
+    print("5. Predecir una imagen")
 
     opcion = input("Ingrese el número de la acción: ")
 
     if opcion == "1":
-        print("Transformando y aumentando imágenes...")
-        procesar_imagenes()
-    elif opcion == "2":
         print("Dividiendo imágenes en Entrenamiento, Validación y Pruebas...")
         distribuir_imagenes()
-    elif opcion == "3":
+    elif opcion == "2":
         print("Restaurando dataset...")
         mover_a_entrenamiento()
-    elif opcion == "4":
+    elif opcion == "3":
         print("Entrenando modelo...")
         entrenar_modelo()
-    elif opcion == "5":
+    elif opcion == "4":
         print("Evaluando modelo...")
         evaluar_modelo()
-    elif opcion == "6":
+    elif opcion == "5":
         ruta_imagen = input("Ingrese la ruta de la imagen para predecir: ")
         predecir(ruta_imagen)
     else:
