@@ -1,4 +1,3 @@
-import cv2
 import os
 import numpy as np
 import pandas as pd
@@ -13,7 +12,7 @@ def generar_caracteristicas(base_path):
                 try:
                     print(f"Procesando {img_path}")
                     imagen, contorno_hist, color_hist = procesar_imagen_para_modelo(img_path)
-                    # Etiquetas
+                    
                     pokemon = os.path.basename(os.path.dirname(os.path.dirname(img_path)))
                     tipo = os.path.basename(os.path.dirname(img_path))
                     if tipo not in ["Normal", "Shiny"]:
